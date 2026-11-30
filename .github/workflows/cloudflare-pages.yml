@@ -1,0 +1,45 @@
+name: Deploy site to Cloudflare Pages
+
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "cloudflare-pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify local Ask router
+        run: npm run test:router
+      # Not `npm run build`: that appends jampack, which re-serializes the HTML
+      # and reorders attributes, which check-built-site.mjs asserts against.
+      - name: Build with Astro
+        run: npx astro build
+        env:
+          # Raises the GitHub API rate limit while fetching project star counts.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify packaged pages and router assets
+        run: node scripts/check-built-site.mjs
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=md-kamrul-hassan --branch=master
