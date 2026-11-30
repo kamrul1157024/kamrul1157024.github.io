@@ -8,6 +8,8 @@ export const resume = {
   github: "https://github.com/kamrul1157024",
   linkedin: "https://www.linkedin.com/in/kamrul1157024/",
   bio: "I maintain backend services and agentic architecture for Mark, Optimizely's AI agent platform — agent and workflow orchestration, tool calling, and agent memory and retrieval — along with the underlying platform infrastructure and zero-downtime data model migrations. Outside work I build developer tools: terminal CLIs, Neovim plugins, AI coding agent orchestration. I write about what I learned the hard way, some of it in Bengali.",
+  summary:
+    "Senior Software Engineer with 5+ years building distributed, microservice-based SaaS products in Python, TypeScript/Node.js and React, with some Go. Recent focus on LLM applications, agentic workflows and cloud infrastructure.",
   skills: [
     {
       label: "Languages",
