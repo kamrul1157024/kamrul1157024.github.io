@@ -37,7 +37,7 @@ html[data-theme="light"] {
 body {
   background: var(--bg);
   color: var(--fg);
-  font: 14px/1.75 var(--mono);
+  font: 16px/1.7 var(--mono);
   margin: 0;
 }
 a {
