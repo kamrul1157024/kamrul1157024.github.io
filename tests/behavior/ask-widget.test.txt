@@ -1,0 +1,25 @@
+Test: Ask panel answers a question from the local router
+
+Prerequisites:
+- Site reachable at the base URL
+- The classifier model is served at /classifier/model.json
+
+Steps:
+1. Navigate to /
+2. Click the "ASK" launcher button in the bottom corner
+3. Wait for the "Ask about Kamrul" panel to become visible
+4. Click the suggested topic button labelled "Experience"
+5. Wait for an answer to appear in the message log
+6. Type "What has he built?" into the question input
+7. Submit the question with the "Ask" button
+8. Wait for a second answer to appear
+9. Click the "Close Ask panel" button
+
+Expected Results:
+- The Ask panel becomes visible after clicking the launcher
+- The panel explains it is a local section guide, not a generative chatbot
+- Clicking "Experience" produces an answer mentioning Optimizely
+- The typed question produces an answer referring to projects or work
+- Answers appear without any network request to an external LLM service
+- The panel is hidden again after clicking close
+- No console errors

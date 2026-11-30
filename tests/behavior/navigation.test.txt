@@ -1,0 +1,22 @@
+Test: Header navigation reaches every main section
+
+Prerequisites:
+- Site reachable at the base URL
+
+Steps:
+1. Navigate to /
+2. Click the "Writing" link in the main navigation
+3. Confirm a list of posts is shown, then go back
+4. Click the "Projects" link in the main navigation
+5. Confirm a list of projects is shown, then go back
+6. Click the "Resume" link in the main navigation
+7. Confirm the résumé content is shown, then go back
+8. Click the "Search" link in the main navigation
+
+Expected Results:
+- Writing lands on a URL containing /posts and lists post titles with dates
+- Projects lands on a URL containing /projects and lists repository names
+- Resume lands on a URL containing /resume and shows work history
+- Search lands on a URL containing /search and shows a search input
+- Every page returns content, never a 404
+- No console errors on any page

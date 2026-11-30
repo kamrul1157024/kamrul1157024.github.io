@@ -1,0 +1,23 @@
+Test: Homepage renders the ledger layout over a valid HTTPS connection
+
+Prerequisites:
+- Site reachable at the base URL (https://md-kamrul-hassan.com by default)
+
+Steps:
+1. Navigate to /
+2. Wait for the heading "MD KAMRUL HASSAN" to be visible
+3. Read the page title
+4. Check the canonical link in the page head
+5. Scroll to the bottom of the page
+
+Expected Results:
+- The page title is "MD Kamrul Hassan — Senior Software Engineer"
+- The final URL uses https, not http
+- The heading "MD KAMRUL HASSAN" is visible
+- The text "Senior Software Engineer" is visible
+- The text "5+ years of experience" is visible
+- The canonical link points to https://md-kamrul-hassan.com/
+- Sections for Experience, Projects and Writing are present
+- The header shows the links Resume, Writing, Projects and Search
+- No console errors
+- No failed network requests

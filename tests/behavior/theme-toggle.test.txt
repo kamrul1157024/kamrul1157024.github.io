@@ -1,0 +1,20 @@
+Test: Theme toggle switches modes and survives a reload
+
+Prerequisites:
+- Site reachable at the base URL
+
+Steps:
+1. Navigate to /
+2. Read the data-theme attribute on the html element
+3. Click the theme button in the header
+4. Read the data-theme attribute again
+5. Reload the page
+6. Read the data-theme attribute once more
+
+Expected Results:
+- The html element carries a data-theme attribute of either "dark" or "light"
+- Clicking the button changes data-theme to the opposite value
+- The button label changes to name the mode it will switch to next
+- The chosen theme survives the reload
+- Text stays readable against the background in both modes
+- No console errors
